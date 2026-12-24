@@ -48,13 +48,8 @@
     const info=document.querySelector(".hero-info");if(!info)return;
     const a=document.createElement("a");a.className="official-detail-link";a.href=meta.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="查看 "+meta.provider+" 官方资料 ↗";
     info.querySelector(".game-facts")?.insertAdjacentElement("afterend",a);
-    if(slug==="splatoon-raiders"&&meta.cover){const img=document.querySelector(".hero-cover img");if(img)img.src=meta.cover}
-  }
-  function home() {
-    const card=document.querySelector('a[href="games/splatoon-raiders.html"] .cover-wrap img');
-    const m=lookup("splatoon-raiders");if(card&&m?.cover)card.src=m.cover;
   }
   window.ArchiveCatalog={lookup,officialUrl,apply,catalog};
-  const init=()=>{addDetailSource();home()};
+  const init=()=>{addDetailSource()};
   document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init();
 })();

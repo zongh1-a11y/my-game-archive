@@ -106,4 +106,5 @@ footer{min-height:80px;gap:10px}
 /* Preserve full box art on the archive shelf. Promotional landscape art stays uncropped. */
 @media(min-width:761px){.shelf-grid{max-width:1000px;grid-template-columns:repeat(3,minmax(0,1fr))}.shelf-grid .cover-wrap{aspect-ratio:2/3}}
 @media(max-width:760px){.shelf-grid .cover-wrap{aspect-ratio:2/3}}
-.shelf-grid .game-card:nth-child(3) .cover-wrap img{object-fit:contain}
+.shelf-grid .cover-wrap img{object-fit:cover;object-position:center}
+.detail-page .hero-cover img[src*="aadla"],.detail-page .hero-cover img[src*="splatoon-raiders-placeholder"]{aspect-ratio:2/3;object-fit:cover;object-position:center}
