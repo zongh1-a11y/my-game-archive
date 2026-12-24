@@ -1,0 +1,134 @@
+[
+  {
+    "name": "轨道双子星",
+    "aliases": [
+      "Orbitals",
+      "orbitals"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/orbitals-switch-2/"
+  },
+  {
+    "name": "识质存在",
+    "aliases": [
+      "PRAGMATA",
+      "pragmata"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/pragmata-switch-2/"
+  },
+  {
+    "name": "斯普拉遁 涂击队",
+    "aliases": [
+      "Splatoon Raiders",
+      "splatoon-raiders"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/splatoon-raiders-switch-2/"
+  },
+  {
+    "name": "火焰纹章 风花雪月",
+    "aliases": [
+      "Fire Emblem: Three Houses",
+      "风花雪月"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/fire-emblem-three-houses-us/"
+  },
+  {
+    "name": "火焰纹章 烈火之剑",
+    "aliases": [
+      "Fire Emblem: The Blazing Blade",
+      "烈火之剑"
+    ],
+    "url": "https://www.nintendo.com/us/whatsnew/fire-emblem-for-game-boy-advance-rekindles-the-flames-of-battle-on-nintendo-switch-online-expansion-pack-june-22/",
+    "note": "任天堂官方新闻的原作截图（非盒装封面）；原作无单独商店页。",
+    "imageOverride": "https://assets.nintendo.com/image/upload/q_auto/f_auto/c_fill,w_1200/ncom/en_US/articles/2023/fire-emblem-for-game-boy-advance-rekindles-the-flames-of-battle-on-nintendo-switch-online-expansion-pack-june-22/Switch_NSO-GBA-FireEmblem_June2023_SCRN_03",
+    "titleOverride": "Fire Emblem: The Blazing Blade"
+  },
+  {
+    "name": "空之轨迹 FC",
+    "aliases": [
+      "Trails in the Sky 1st Chapter"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/trails-in-the-sky-1st-chapter-switch/",
+    "note": "Switch 上第一章重制版；原作与重制版请按实际游玩版本核对。"
+  },
+  {
+    "name": "马里奥银河 1+2",
+    "aliases": [
+      "Super Mario Galaxy + Super Mario Galaxy 2"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/super-mario-galaxy-plus-super-mario-galaxy-2-switch/"
+  },
+  {
+    "name": "勇者斗恶龙 III HD-2D",
+    "aliases": [
+      "DRAGON QUEST III HD-2D Remake"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/dragon-quest-iii-hd-2d-remake-switch/"
+  },
+  {
+    "name": "塞尔达传说 织梦岛",
+    "aliases": [
+      "The Legend of Zelda: Link's Awakening",
+      "织梦岛"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/the-legend-of-zelda-links-awakening-switch/"
+  },
+  {
+    "name": "异度之刃 1",
+    "aliases": [
+      "Xenoblade Chronicles: Definitive Edition",
+      "异度之刃"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/xenoblade-chronicles-definitive-edition-110714/",
+    "note": "使用 Switch《终极版》的官方资料；实际是否升级 NS2 版待核对。"
+  },
+  {
+    "name": "剑星",
+    "aliases": [
+      "Stellar Blade"
+    ],
+    "url": "https://store.steampowered.com/app/3489700/"
+  },
+  {
+    "name": "真三国无双 起源",
+    "aliases": [
+      "DYNASTY WARRIORS: ORIGINS"
+    ],
+    "url": "https://store.steampowered.com/app/2384580/"
+  },
+  {
+    "name": "耀西与不可思议图鉴",
+    "aliases": [
+      "Yoshi and the Mysterious Book"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/yoshi-and-the-mysterious-book-switch-2/"
+  },
+  {
+    "name": "塞尔达传说 灾厄启示录",
+    "aliases": [
+      "Hyrule Warriors: Age of Calamity"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/hyrule-warriors-age-of-calamity-switch/",
+    "note": "使用 Switch 原版资料；实际是否升级 NS2 版待核对。"
+  },
+  {
+    "name": "超级马里奥 3D世界+库巴之怒",
+    "aliases": [
+      "Super Mario 3D World + Bowser's Fury"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/super-mario-3d-world-bowser-s-fury-us/"
+  },
+  {
+    "name": "火焰纹章 Engage",
+    "aliases": [
+      "Fire Emblem Engage"
+    ],
+    "url": "https://www.nintendo.com/us/store/products/fire-emblem-engage-switch/"
+  },
+  {
+    "name": "古墓丽影：暗影",
+    "aliases": [
+      "Shadow of the Tomb Raider"
+    ],
+    "url": "https://store.steampowered.com/app/750920/"
+  }
+]

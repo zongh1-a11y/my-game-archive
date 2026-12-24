@@ -264,6 +264,7 @@
       platformLine.textContent = platformNames[data.platform] || "其他平台";
     }
     ensureBadge(card, data.platform);
+    window.ArchiveCatalog?.apply(card,data);
   }
 
   function addCardActions(card, info, store, sections, isCustom = false) {
@@ -302,6 +303,7 @@
       }
       writeStore(current);
       card.remove();
+      refreshView();
     });
 
     actions.append(edit, del);
@@ -338,6 +340,7 @@
 
   let modalBackdrop, form, nameInput, platformSelect, statusSelect, noteInput, modalTitle;
   let editingContext = null;
+  let urlInput, lookupHint;
 
   function createModal() {
     modalBackdrop = document.createElement("div");
@@ -354,7 +357,13 @@
         <form class="qm-form">
           <div class="qm-field">
             <label for="qm-name">游戏名称</label>
-            <input id="qm-name" type="text" required maxlength="80" placeholder="例如：火焰纹章 Engage">
+            <input id="qm-name" type="text" required maxlength="80" list="qm-catalog-titles" placeholder="例如：火焰纹章 Engage">
+            <datalist id="qm-catalog-titles"></datalist>
+          </div>
+          <div class="qm-field">
+            <label for="qm-official-url">官方网站（选填）</label>
+            <input id="qm-official-url" type="url" placeholder="Nintendo / Steam 官方游戏页">
+            <div class="qm-lookup-row"><button type="button" class="qm-tool-button" id="qm-lookup">匹配官方资料</button><small id="qm-lookup-hint" aria-live="polite">已有资料的游戏可按名称自动匹配。</small></div>
           </div>
           <div class="qm-form-row">
             <div class="qm-field">
@@ -395,6 +404,25 @@
     platformSelect = modalBackdrop.querySelector("#qm-platform");
     statusSelect = modalBackdrop.querySelector("#qm-status");
     noteInput = modalBackdrop.querySelector("#qm-note");
+    urlInput=modalBackdrop.querySelector("#qm-official-url");
+    lookupHint=modalBackdrop.querySelector("#qm-lookup-hint");
+    const names=modalBackdrop.querySelector("#qm-catalog-titles");
+    for (const g of window.ArchiveCatalog?.catalog||[]) {
+      const opt=document.createElement("option");opt.value=g.name;names.append(opt);
+    }
+    function matchOfficial() {
+      const raw=urlInput.value.trim();
+      const link=window.ArchiveCatalog?.officialUrl(raw);
+      if(raw&&!link){lookupHint.textContent="仅支持 Nintendo / Steam HTTPS 官方链接。";return}
+      const meta=window.ArchiveCatalog?.lookup(nameInput.value,raw);
+      if(meta) {
+        if(!raw)urlInput.value=meta.url;
+        lookupHint.textContent=meta.checked?("已匹配："+(meta.officialTitle||meta.name)):(meta.note||"有官方链接，待刷新");
+      } else lookupHint.textContent="未匹配，可添加官方链接。";
+    }
+    modalBackdrop.querySelector("#qm-lookup").addEventListener("click", matchOfficial);
+    nameInput.addEventListener("change",()=>{if(!urlInput.value.trim())matchOfficial()});
+    urlInput.addEventListener("change",matchOfficial);
 
     const close = () => {
       modalBackdrop.classList.remove("qm-open");
@@ -414,8 +442,11 @@
       const name = nameInput.value.trim();
       if (!name) return;
 
+      const rawUrl=urlInput.value.trim();
+      const officialUrl=window.ArchiveCatalog?.officialUrl(rawUrl)||"";
+      if(rawUrl&&!officialUrl){lookupHint.textContent="仅支持 Nintendo / Steam HTTPS 官方链接。";return;}
       const data = {
-        name,
+        name, officialUrl,
         platform: platformSelect.value,
         status: statusSelect.value,
         note: noteInput.value.trim()
@@ -463,6 +494,7 @@
 
       modalBackdrop.classList.remove("qm-open");
       editingContext = null;
+      refreshView();
     });
   }
 
@@ -474,9 +506,12 @@
       platformSelect.value = context.data.platform || "OTHER";
       statusSelect.value = context.data.status || "now";
       noteInput.value = context.data.note || "";
+      urlInput.value=context.data.officialUrl||window.ArchiveCatalog?.lookup(context.data.name)?.url||"";
+      lookupHint.textContent=urlInput.value?"已关联官方页面。":"按名称或官方网站匹配资料。";
     } else {
       modalTitle.textContent = "添加游戏";
       form.reset();
+      lookupHint.textContent="已有资料的游戏可按名称自动匹配。";
       platformSelect.value = "NS2";
       statusSelect.value = "now";
     }
@@ -622,7 +657,11 @@
     addBtn.innerHTML = "<span>＋</span><span>添加游戏</span>";
     addBtn.addEventListener("click", () => openModal());
 
-    toolbar.append(importInput, importBtn, exportBtn, addBtn);
+    const search=document.createElement("input");
+    search.type="search";search.id="qm-search";search.placeholder="搜索游戏 / 平台";
+    search.setAttribute("aria-label","搜索游戏");
+    search.addEventListener("input",refreshView);
+    toolbar.append(search,importInput, importBtn, exportBtn, addBtn);
     hero.insertAdjacentElement("afterend", toolbar);
   }
 
@@ -630,9 +669,10 @@
     const store = readStore();
     const sections = findQueueSections();
 
-    const processGrid = (grid, sectionStatus) => {
-      if (!grid) return;
-      [...grid.querySelectorAll(".queue-card")].forEach(card => {
+    const nowCards=[...sections.nowGrid.querySelectorAll(".queue-card")];
+    const nextCards=[...sections.nextGrid.querySelectorAll(".queue-card")];
+    const processGrid = (cards, sectionStatus) => {
+      cards.forEach(card => {
         if (card.classList.contains("queue-add-card")) {
           card.remove();
           return;
@@ -640,7 +680,8 @@
         const original = getCardOriginalInfo(card, sectionStatus);
         const override = store.overrides[original.originalId] || {};
         if (override.deleted) {
-          card.style.display = "none";
+          card.hidden = true;
+          card.dataset.deleted="true";
           return;
         }
 
@@ -648,7 +689,8 @@
           name: override.name ?? original.name,
           platform: override.platform ?? original.platform,
           status: override.status ?? original.status,
-          note: override.note ?? original.note
+          note: override.note ?? original.note,
+          officialUrl: override.officialUrl || ""
         };
 
         updateCardContent(card, data);
@@ -667,8 +709,8 @@
       });
     };
 
-    processGrid(sections.nowGrid, "now");
-    processGrid(sections.nextGrid, "next");
+    processGrid(nowCards, "now");
+    processGrid(nextCards, "next");
   }
 
   function renderCustomCards() {
@@ -683,6 +725,16 @@
     });
   }
 
+  function refreshView() {
+    const query=(document.querySelector("#qm-search")?.value||"").trim().toLowerCase();
+    for (const section of document.querySelectorAll(".queue-section")) {
+      const cards=[...section.querySelectorAll(".queue-card")].filter(c=>c.dataset.deleted!=="true");
+      for (const c of cards)c.hidden=!!query&&!c.textContent.toLowerCase().includes(query);
+      const shown=cards.filter(c=>!c.hidden).length;
+      const count=section.querySelector(".section-title > span");
+      if(count)count.textContent=(query?shown+" / ":"")+cards.length+" 款";
+    }
+  }
   function init() {
     if (!document.querySelector(".queue-page")) return;
     injectStyles();
@@ -690,6 +742,7 @@
     addToolbar();
     initStaticCards();
     renderCustomCards();
+    refreshView();
   }
 
   if (document.readyState === "loading") {

@@ -55,3 +55,17 @@ my-game-archive-queue-2026-09-29.json
 5. 当前这版 JSON 是“浏览器数据备份”，不会自动改 GitHub 仓库文件
 
 https://zongh1-a11y.github.io/my-game-archive/
+
+## V2 · 官方游戏资料
+
+- 已归档与游玩清单共享适配系统明暗模式的界面，原有评价、游戏状态和浏览器存储键不变。
+- 清单自动匹配已核实的 Nintendo / Steam 官方资料；图片是商店宣传图，未必等同实体盒装封面。资料来源、发行日期（官方页面提供时）与个人实际游玩平台分开显示。
+- 添加或编辑游戏时，可按目录名称匹配资料，或提供 Nintendo / Steam 官方 URL。任意 Steam AppID 链接可尝试直接加载官方 CDN 图片；若图像不可用，保留文字封面。已入库来源显示详细资料。
+- GitHub Pages 是静态服务，浏览器通常无法跨域读取官方商店接口。没有使用第三方代理或公开密钥。未收录的 Nintendo/Steam 详细资料可从仓库运行以下命令安全抓取，并提交两份生成文件；也可直接让 Dot 处理。
+
+```bash
+python scripts/refresh_metadata.py
+python scripts/refresh_metadata.py --add "新游戏名称" "https://store.steampowered.com/app/123456/"
+```
+
+脚本仅从官方 Nintendo 产品页提取公开元数据、Steam 官方商店接口提取结构化资料，失败时保留同源上次结果；不会修改评分、备注、截图或游玩清单。请核对游戏版本后添加来源；不会把不同版本的发行时间当作用户的游玩日期。个人编辑仍保存在浏览器，JSON 导入导出保持兼容。
