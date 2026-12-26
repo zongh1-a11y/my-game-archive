@@ -421,7 +421,7 @@
       const meta=window.ArchiveCatalog?.lookup(nameInput.value,raw);
       if(meta) {
         if(!raw)urlInput.value=meta.url;
-        lookupHint.textContent=meta.checked?("已匹配："+(meta.officialTitle||meta.name)):(meta.note||"有官方链接，待刷新");
+        lookupHint.textContent=meta.officialTitle ? "已匹配："+meta.officialTitle : "已识别官方链接。";
       } else lookupHint.textContent="未匹配，可添加官方链接。";
     }
     modalBackdrop.querySelector("#qm-lookup").addEventListener("click", matchOfficial);

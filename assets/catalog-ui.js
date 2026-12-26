@@ -17,8 +17,8 @@
       const found=catalog.find(g=>officialUrl(g.url)===link);
       if(found) return found;
       const steam = link.match(/^https:\/\/store\.steampowered\.com\/app\/(\d+)(?:\/|$)/);
-      if(steam) return {url:link,provider:"Steam",cover:"https://cdn.akamai.steamstatic.com/steam/apps/"+steam[1]+"/header.jpg",officialTitle:"",checked:"",note:"Steam 官方 CDN 图像；详细资料待刷新"};
-      return {url:link,provider:"Nintendo",note:"新链接待后台刷新官方资料"};
+      if(steam) return {url:link,provider:"Steam",cover:"https://cdn.akamai.steamstatic.com/steam/apps/"+steam[1]+"/header.jpg"};
+      return {url:link,provider:"Nintendo"};
     }
     return catalog.find(g=>[g.name,...(g.aliases||[])].some(t=>norm(t)===norm(name)))||null;
   }
@@ -39,13 +39,12 @@
     const a=document.createElement("a");a.href=meta.url;a.textContent=meta.provider+" 官方资料 ↗";a.target="_blank";a.rel="noopener noreferrer";line.append(a);
     if(meta.publisher){const v=document.createElement("span");v.textContent=meta.publisher;line.append(v)}
     if(meta.release){const v=document.createElement("span");v.textContent="发行："+meta.release;line.append(v)}
-    if(meta.note){const n=document.createElement("small");n.textContent=meta.note;line.append(n)}
     body.append(line);
   }
   function addDetailSource() {
     const slug=location.pathname.split("/").pop().replace(/\.html$/,"");
     const meta=lookup(slug);if(!meta)return;
-    const info=document.querySelector(".hero-info");if(!info)return;
+    const info=document.querySelector(".hero-info");if(!info || info.querySelector(".game-facts a[href]"))return;
     const a=document.createElement("a");a.className="official-detail-link";a.href=meta.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="查看 "+meta.provider+" 官方资料 ↗";
     info.querySelector(".game-facts")?.insertAdjacentElement("afterend",a);
   }
