@@ -9,6 +9,7 @@
     NS2:   { label: "NS2",  color: "#e60012", className: "qm-ns2" },
     GBA:   { label: "GBA",  color: "#16845b", className: "qm-gba" },
     "3DS": { label: "3DS",  color: "#7c3aed", className: "qm-3ds" },
+    PENDING: { label: "待补", color: "#6b7280", className: "qm-other" },
     OTHER: { label: "其他", color: "#6b7280", className: "qm-other" }
   };
 
@@ -43,6 +44,7 @@
 
   function normalizePlatform(text) {
     const s = (text || "").toUpperCase().replace(/\s+/g, "");
+    if (s === "待补") return "PENDING";
     if (s.includes("NS2") || s.includes("SWITCH2")) return "NS2";
     if (s.includes("NS1") || (s.includes("SWITCH") && !s.includes("2"))) return "NS1";
     if (s.includes("GBA") || s.includes("GAMEBOYADVANCE")) return "GBA";
@@ -259,6 +261,7 @@
         NS2: "Nintendo Switch 2",
         GBA: "Game Boy Advance",
         "3DS": "Nintendo 3DS",
+        PENDING: "游玩平台待补",
         OTHER: "其他平台"
       };
       platformLine.textContent = platformNames[data.platform] || "其他平台";
@@ -374,6 +377,7 @@
                 <option value="NS2">NS2</option>
                 <option value="GBA">GBA</option>
                 <option value="3DS">3DS</option>
+                <option value="PENDING">待补</option>
                 <option value="OTHER">其他</option>
               </select>
             </div>
@@ -571,7 +575,7 @@
       if (typeof item.name !== "string" || !item.name.trim()) {
         throw new Error("有游戏缺少名称。");
       }
-      if (!["PC", "NS1", "NS2", "GBA", "3DS", "OTHER"].includes(item.platform)) {
+      if (!["PC", "NS1", "NS2", "GBA", "3DS", "OTHER", "PENDING"].includes(item.platform)) {
         throw new Error(`《${item.name}》的平台字段无效。`);
       }
       if (!["now", "next"].includes(item.status)) {
@@ -717,6 +721,9 @@
     const store = readStore();
     const sections = findQueueSections();
     store.custom.forEach(item => {
+      // 归档项目的旧本地自定义卡片不重复显示；保留 localStorage/JSON 原始数据。
+      const archiveKey = String(item.name || "").normalize("NFKC").toLowerCase().replace(/[\s:：·™®'’\-]/g, "");
+      if (["剑星", "stellarblade", "磕磕绊绊圆舞曲", "摇摇晃晃圆舞曲", "waltzandjam", "waltz&jam", "waltzjam", "影之刃零", "影之刃0", "phantombladezero", "phantombladeø"].includes(archiveKey)) return;
       if (document.querySelector(`[data-queue-custom-id="${CSS.escape(item.id)}"]`)) return;
       const card = makeCustomCard(item);
       const grid = item.status === "now" ? sections.nowGrid : sections.nextGrid;

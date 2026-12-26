@@ -130,5 +130,25 @@
       "Shadow of the Tomb Raider"
     ],
     "url": "https://store.steampowered.com/app/750920/"
+  },
+  {
+    "name": "影之刃零",
+    "aliases": [
+      "Phantom Blade Zero",
+      "phantom-blade-zero",
+      "影之刃0"
+    ],
+    "url": "https://store.steampowered.com/app/4115450/",
+    "developerOfficial": "https://pbz.s-game.com/m/zh-CN/index.html"
+  },
+  {
+    "name": "磕磕绊绊圆舞曲",
+    "aliases": [
+      "Waltz and Jam",
+      "摇摇晃晃圆舞曲",
+      "waltz-jam"
+    ],
+    "url": "https://store.steampowered.com/app/2686570/",
+    "nintendoHK": "https://ec.nintendo.com/HK/zh/titles/70010000126599"
   }
 ]

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+<rect width="800" height="1200" fill="#1d2428" />
+<path d="M75 100H725M75 1100H725" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2" />
+<text x="400" y="515" fill="#FFFFFF" font-size="50" text-anchor="middle" font-family="sans-serif" font-weight="700">影之刃零</text>
+<text x="400" y="575" fill="#CAD3DE" font-size="24" text-anchor="middle" font-family="sans-serif" letter-spacing="3">PHANTOM BLADE ZERO</text>
+<text x="400" y="1020" fill="#B3BBC6" font-size="19" text-anchor="middle" font-family="sans-serif">官方封面暂不可用 · 临时文字封面</text>
+</svg>

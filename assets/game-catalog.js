@@ -249,5 +249,41 @@ window.GAME_CATALOG = [
     "publisher": "Crystal Dynamics, Feral Interactive (Mac), Feral interactive (Linux)",
     "genre": "Action, Adventure",
     "checked": "2026-12-24"
+  },
+  {
+    "name": "影之刃零",
+    "aliases": [
+      "Phantom Blade Zero",
+      "Phantom Blade Ø",
+      "phantom-blade-zero",
+      "影之刃0"
+    ],
+    "url": "https://store.steampowered.com/app/4115450/",
+    "officialTitle": "Phantom Blade Zero",
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/2810/5d34d0cd910fa48c730a1915b8cf112231c30e667e2169ea.jpg",
+    "provider": "Steam / PlayStation",
+    "release": "October 28, 2026",
+    "publisher": "S-GAME Publishing",
+    "genre": "Wuxia action RPG",
+    "checked": "2026-12-26",
+    "note": "官方宣传图；实际游玩平台、个人通关日期及评分待补。"
+  },
+  {
+    "name": "磕磕绊绊圆舞曲",
+    "aliases": [
+      "Waltz and Jam",
+      "Waltz & Jam",
+      "waltz-jam",
+      "摇摇晃晃圆舞曲"
+    ],
+    "url": "https://store.steampowered.com/app/2686570/",
+    "officialTitle": "Waltz and Jam",
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2686570/header.jpg",
+    "provider": "Steam",
+    "release": "December 2026",
+    "publisher": "Flyway Games",
+    "genre": "Action-adventure platformer",
+    "checked": "2026-12-26",
+    "note": "任天堂港区版本：https://ec.nintendo.com/HK/zh/titles/70010000126599；用户实际游玩平台待补。"
   }
 ];
