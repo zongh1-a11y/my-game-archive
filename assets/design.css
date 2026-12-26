@@ -108,3 +108,55 @@ footer{min-height:80px;gap:10px}
 @media(max-width:760px){.shelf-grid .cover-wrap{aspect-ratio:2/3}}
 .shelf-grid .cover-wrap img{object-fit:cover;object-position:center}
 .detail-page .hero-cover img[src*="aadla"],.detail-page .hero-cover img[src*="splatoon-raiders-placeholder"]{aspect-ratio:2/3;object-fit:cover;object-position:center}
+
+/* Compact archive shelves. Box art stays 2:3 and store banners stay 16:9. */
+.site-header,.detail-nav,main,footer{width:min(1080px,calc(100% - 36px))}
+.site-header{padding:20px 0 16px;gap:14px}
+.site-header h1,.queue-hero h1{font-size:clamp(27px,4vw,45px);letter-spacing:-.035em}
+.site-header .eyebrow{margin-bottom:4px}
+.site-header .subtitle,.archive-intro{font-size:11px}
+.archive-intro{margin-top:5px}
+.summary,.queue-entry{min-width:96px;padding:8px 12px;border-radius:10px}
+.summary strong{font-size:26px;margin-bottom:0}
+.year-section{padding:14px 0 30px}
+.section-title{margin-bottom:9px}
+.section-title h2,.queue-title h2{font-size:21px}
+.shelf-grid,.queue-grid{
+  max-width:none;
+  grid-template-columns:repeat(auto-fill,minmax(138px,1fr));
+  gap:12px;
+}
+.shelf-grid .game-card,.queue-card{max-width:212px;width:100%;border-radius:12px;overflow:hidden}
+.shelf-grid .cover-wrap{aspect-ratio:2/3}
+.shelf-grid .cover-wrap img{height:100%;width:100%;object-fit:cover}
+.shelf-grid .card-body,.queue-card-body{min-width:0;padding:9px 10px}
+.shelf-grid .card-body h3,.queue-card h3{font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.shelf-grid .card-body h3{margin:5px 0 2px}
+.shelf-grid .memory{min-height:0;margin:6px 0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.status{top:6px;right:6px;padding:3px 6px}
+.queue-hero{padding:17px 0 9px}
+.queue-section{padding:12px 0 18px}
+.queue-state{margin-bottom:4px}
+.queue-platform{margin-bottom:4px}
+.official-meta{margin-top:6px;gap:1px}
+body .qm-card-actions{padding-top:4px}
+.hero{grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:26px;padding:22px 0}
+.hero-cover{border-radius:12px}
+@media(min-width:761px){
+  .shelf-grid,.queue-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+@media(max-width:600px){
+  .site-header,.detail-nav,main,footer{width:calc(100% - 26px)}
+  .shelf-grid,.queue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .shelf-grid .game-card,.queue-card{max-width:none}
+  .summary,.queue-entry{min-width:0}
+  .hero{grid-template-columns:minmax(0,1fr);gap:16px}
+  .hero-cover{max-width:280px;width:100%;margin-inline:auto}
+}
+.site-header{padding-bottom:12px}
+.site-header .archive-intro{margin-bottom:0}
+.queue-page .queue-hero{padding-top:10px}
+.queue-hero .eyebrow{margin-bottom:4px}
+.queue-hero>p:last-child{margin-top:4px}
+body .qm-toolbar{margin-bottom:0}
+body #qm-search,body .qm-tool-button,body .qm-add-button{padding-block:8px}
