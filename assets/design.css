@@ -123,10 +123,10 @@ footer{min-height:80px;gap:10px}
 .section-title h2,.queue-title h2{font-size:21px}
 .shelf-grid,.queue-grid{
   max-width:none;
-  grid-template-columns:repeat(auto-fill,minmax(138px,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:12px;
 }
-.shelf-grid .game-card,.queue-card{max-width:212px;width:100%;border-radius:12px;overflow:hidden}
+.shelf-grid .game-card,.queue-card{width:100%;border-radius:12px;overflow:hidden}
 .shelf-grid .cover-wrap{aspect-ratio:2/3}
 .shelf-grid .cover-wrap img{height:100%;width:100%;object-fit:cover}
 .shelf-grid .card-body,.queue-card-body{min-width:0;padding:9px 10px}
@@ -142,8 +142,11 @@ footer{min-height:80px;gap:10px}
 body .qm-card-actions{padding-top:4px}
 .hero{grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:26px;padding:22px 0}
 .hero-cover{border-radius:12px}
-@media(min-width:761px){
-  .shelf-grid,.queue-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+@media(min-width:601px){
+  .shelf-grid .cover-wrap{max-height:260px}
+}
+@media(min-width:601px){
+  .shelf-grid,.queue-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 }
 @media(max-width:600px){
   .site-header,.detail-nav,main,footer{width:calc(100% - 26px)}
