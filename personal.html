@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>我的游戏生涯｜游戏档案馆</title>
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/design.css?v=wide-grid"><link rel="stylesheet" href="assets/personal.css">
+<script defer src="assets/personal.js"></script>
+</head>
+<body>
+<header class="detail-nav"><a href="index.html">← 返回档案馆</a><a href="queue.html">游玩清单 →</a></header>
+<main class="personal">
+<header><p class="eyebrow">PERSONAL GAME ARCHIVE</p><h1>我的游戏生涯</h1>
+<p>导入的记录仅保存在当前浏览器，不向服务器上传。</p>
+<div class="personal-actions"><label>导入或替换 JSON <input id="import" type="file" accept=".json,application/json"></label><button id="clear" type="button" disabled>清除本机记录</button></div>
+<p id="status" role="status"></p></header>
+<nav class="personal-actions" aria-label="私人档案"><a href="#career">游戏生涯</a><a href="#library">Steam 库</a><a href="#taste">个人品味地图</a></nav>
+<section id="career"><h2>游戏生涯</h2><div id="stats"></div><div id="career-detail"></div></section>
+<section id="library"><h2>Steam 库</h2><label for="search">搜索名称</label> <input id="search" type="search" disabled><p id="count"></p><div id="records" class="personal-grid"></div></section>
+<section id="taste"><h2>个人品味地图</h2><div id="taste-detail"></div>
+<div class="collection-memories">
+<h3>馆藏回忆</h3>
+<p>来自档案馆的 Nintendo Switch 2 个人评测。展签时长独立于 Steam 生涯统计。</p>
+<div class="personal-grid">
+<article><h4><a href="games/pragmata.html">识质存在</a></h4><p>约 15 小时 · 个人评分 8 / 10</p><p>独特的战斗和角色塑造留下了印象。</p></article>
+<article><h4><a href="games/orbitals.html">轨道双子星</a></h4><p>约 8 小时 · 游戏评分 7 / 10</p><p>双人体验 11 / 10。双人合作的乐趣是这段假期的回忆。</p></article>
+<article><h4><a href="games/splatoon-raiders.html">斯普拉遁 涂击队</a></h4><p>约 51 小时 · 个人评分 7.5 / 10</p><p>喜欢美术、音乐和射击手感。自述约一半时间用于挂机刷素材。</p></article>
+</div></div></section>
+</main></body></html>
